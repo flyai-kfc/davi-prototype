@@ -154,7 +154,7 @@
 | 강조 표시 | `SYSTEM_ALERT_WINDOW` 오버레이 | 다른 앱 위에 그려야 한다 |
 | 음성 입력 | Android `SpeechRecognizer` (온디바이스) | 음성 원본이 기기를 떠나지 않는다 |
 | 음성 출력 | Android `TextToSpeech` | |
-| 서버 | Python 3.12 / FastAPI | 요청 하나가 짧고 상태가 없다. 무거운 프레임워크가 필요 없다 |
+| 서버 | Python 3.14 / FastAPI | 요청 하나가 짧고 상태가 없다. 무거운 프레임워크가 필요 없다 |
 | 모델 | `claude-opus-5` | 구조화 출력으로 스키마 강제. 지연시간이 문제면 `effort`를 낮추고, 그래도 느리면 `claude-sonnet-5` |
 | 통신 | HTTPS + JSON | |
 

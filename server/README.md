@@ -1,6 +1,6 @@
 # server — 추론 오케스트레이터
 
-Python 3.12 / FastAPI. 앱이 보낸 [목표 + 현재 화면]을 받아 **다음 안내 하나**를 돌려준다.
+Python 3.14 / FastAPI. 앱이 보낸 [목표 + 현재 화면]을 받아 **다음 안내 하나**를 돌려준다.
 
 **상태를 저장하지 않는다.** 요청마다 필요한 게 통째로 온다. DB 없음.
 
@@ -19,7 +19,7 @@ Python 3.12 / FastAPI. 앱이 보낸 [목표 + 현재 화면]을 받아 **다음
 ## 준비
 
 ```bash
-py -3.12 -m venv .venv
+python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements-dev.txt
 copy .env.example .env
