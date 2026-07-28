@@ -1,0 +1,253 @@
+/* 가짜 휴대폰 화면 스타일 (실제 앱이 아니라 프로토타입용 흉내입니다) */
+
+.fs {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  user-select: none;
+}
+
+.fs-status {
+  height: 30px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---- 홈 화면 ---- */
+
+.fs-home {
+  background: linear-gradient(160deg, #7dd3fc 0%, #c7d2fe 55%, #fbcfe8 100%);
+  color: #0f172a;
+}
+
+.fs-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-content: start;
+  gap: 20px 6px;
+  padding: 24px 12px;
+}
+
+.fs-app { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+.fs-icon {
+  width: 50px; height: 50px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 25px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.fs-app span { font-size: 11px; font-weight: 500; color: #1e293b; }
+
+.fs-dock {
+  margin: 0 10px 14px;
+  padding: 10px 6px;
+  background: rgba(255,255,255,0.45);
+  border-radius: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  justify-items: center;
+}
+
+/* ---- 카카오 공통 ---- */
+
+.fs-kakao { background: #b2c7d9; color: #111; }
+
+.fs-kheader {
+  flex: 0 0 auto;
+  padding: 14px 16px 10px;
+  background: #b2c7d9;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.fs-search {
+  margin: 0 12px 8px;
+  padding: 9px 12px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.fs-rooms { flex: 1; overflow: hidden; padding: 0 6px; }
+
+.fs-room {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 10px;
+  border-radius: 12px;
+}
+
+.fs-avatar {
+  width: 44px; height: 44px;
+  border-radius: 15px;
+  flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  background: #fff;
+}
+
+.fs-room-body { flex: 1; min-width: 0; }
+
+.fs-room-name { font-size: 15px; font-weight: 700; }
+
+.fs-room-msg {
+  font-size: 12.5px;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.fs-room-time { font-size: 11px; color: #64748b; flex: 0 0 auto; }
+
+/* ---- 채팅방 ---- */
+
+.fs-chat { flex: 1; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+
+.fs-bubble {
+  max-width: 74%;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.fs-bubble.them { background: #fff; align-self: flex-start; }
+
+.fs-bubble.me { background: var(--kakao); align-self: flex-end; }
+
+.fs-inputbar {
+  flex: 0 0 auto;
+  background: #fff;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fs-plus {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: #eef2f7;
+  color: #334155;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 21px;
+  flex: 0 0 auto;
+}
+
+.fs-textfield {
+  flex: 1;
+  height: 34px;
+  border-radius: 17px;
+  background: #f1f5f9;
+}
+
+.fs-sendsmall { font-size: 13px; font-weight: 700; color: #94a3b8; }
+
+/* ---- 앨범 시트 ---- */
+
+.fs-sheet {
+  flex: 0 0 auto;
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+  padding: 12px;
+}
+
+.fs-sheet-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; color: #334155; }
+
+.fs-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+.fs-photo {
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.p1 { background: linear-gradient(135deg,#fda4af,#fb7185); }
+.p2 { background: linear-gradient(135deg,#a5b4fc,#818cf8); }
+.p3 { background: linear-gradient(135deg,#86efac,#4ade80); }
+.p4 { background: linear-gradient(135deg,#fcd34d,#fbbf24); }
+.p5 { background: linear-gradient(135deg,#93c5fd,#60a5fa); }
+.p6 { background: linear-gradient(135deg,#d8b4fe,#c084fc); }
+
+/* ---- 사진 미리보기 ---- */
+
+.fs-preview {
+  flex: 1;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.fs-preview-img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#fda4af,#fb7185);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 46px;
+}
+
+.fs-sendbar {
+  flex: 0 0 auto;
+  background: #1e293b;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.fs-sendbar-label { color: #cbd5e1; font-size: 13px; }
+
+.fs-send {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--kakao);
+  color: #111;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex: 0 0 auto;
+}
+
+.fs-menu {
+  position: absolute;
+  right: 12px;
+  bottom: 68px;
+  width: 178px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.35);
+}
+
+.fs-menu-item {
+  padding: 13px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.fs-menu-item:last-child { border-bottom: none; }
