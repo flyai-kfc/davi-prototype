@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 
 from app.guide import decide_guide
+from app.masking import mask_request
 from app.schemas import GuideRequest, GuideResponse
 
 app = FastAPI(title="davi-server", version="0.1.0")
@@ -17,7 +18,8 @@ def health() -> dict[str, str]:
 @app.post("/guide", response_model=GuideResponse)
 def guide(request: GuideRequest) -> GuideResponse:
     """[목표 + 현재 화면]을 받아 다음 안내 하나를 돌려준다."""
-    # TODO(SPEC §3-5): 2차 마스킹이 여기 들어온다.
-    #   반드시 모델 호출(6번)보다 **먼저** 들어와야 한다. 순서가 뒤집히면
-    #   마스킹 안 된 화면이 외부로 나가는 창이 생긴다.
-    return decide_guide(request)
+    # 2차 마스킹은 **가장 먼저** 온다. 이 아래로는 마스킹된 데이터만 흐른다 (SPEC §6).
+    # decide_guide 안에서 모델을 부르게 되므로, 여기서 놓치면 원본이 외부로 나간다.
+    # 원본 request는 이 줄 아래로 절대 쓰지 않는다.
+    masked = mask_request(request)
+    return decide_guide(masked)

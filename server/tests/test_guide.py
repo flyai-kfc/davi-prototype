@@ -71,3 +71,19 @@ def test_대상_없는_TAP은_만들_수_없다():
 def test_goal이_없으면_거부한다():
     response = client.post("/guide", json={"screen": {"elements": []}})
     assert response.status_code == 422
+
+
+def test_엔드포인트를_지나면_마스킹이_걸려_있다():
+    """배선 확인. 마스킹 자체는 test_masking.py가 보고, 여기서는 '실제로 불리는가'만 본다.
+
+    이게 깨지면 원본 화면이 그대로 모델로 나간다 (SPEC §6). 단위 테스트가 아무리
+    많아도 main.py에서 호출을 빠뜨리면 소용없으므로 경계에서 한 번 더 확인한다.
+    """
+    response = client.post(
+        "/guide",
+        json=_payload([{"id": "e1", "label": "큰아들 010-1234-5678"}]),
+    )
+
+    message = response.json()["message"]
+    assert "[전화번호]" in message
+    assert "010-1234-5678" not in message
