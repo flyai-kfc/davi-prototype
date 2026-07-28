@@ -1,0 +1,16 @@
+[project]
+name = "davi-server"
+version = "0.1.0"
+description = "davi 추론 오케스트레이터"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E,F = pycodestyle/pyflakes, I = import 정렬, UP = 파이썬 최신 문법, B = 흔한 버그
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

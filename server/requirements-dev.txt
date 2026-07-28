@@ -1,0 +1,6 @@
+-r requirements.txt
+
+pytest>=8
+# starlette TestClient가 쓴다. httpx(1.x)는 deprecated 경고를 낸다.
+httpx2>=2.9
+ruff>=0.7
