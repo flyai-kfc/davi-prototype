@@ -1,0 +1,36 @@
+# 비밀값 — 절대 커밋하지 않는다
+.env
+.env.*
+!.env.example
+local.properties
+*.keystore
+*.jks
+
+# Python (server/)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Android (app-android/)
+*.iml
+.gradle/
+build/
+app-android/build/
+app-android/**/build/
+.cxx/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 개인정보가 섞일 수 있는 산출물 — 가리기 전에는 올리지 않는다
+*.logcat
+screenshots/
