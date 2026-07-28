@@ -47,19 +47,18 @@ main                ← 팀 공용. 직접 커밋하지 않는다.
 └── (팀원 C)
 ```
 
-- **`main`에 직접 커밋하지 않는다.** 내 작업은 전부 `Xavi_Alonso`에 쌓는다.
-  `main`으로 올릴 일이 생기면 PR을 연다.
-- **일상 작업은 `Xavi_Alonso`에 바로 커밋한다.** 내 브랜치라 남을 막지 않는다.
-  1커밋 1결정 원칙만 지키면 충분하고, 여기서 또 브랜치를 따는 건 대개 과하다.
+- **`Xavi_Alonso`가 내 main이다.** 여기가 기준선이고, 여기에 바로 커밋한다.
+  1커밋 1결정만 지키면 충분하다.
+- **`main`에 커밋하지 않고, `main`으로 합치지도 않는다.** 각자 따로 만들어보는 게 목적이라
+  내 브랜치는 끝까지 독립된 줄기로 남는다. 팀원 브랜치를 당겨오지도 않는다.
+  `main`은 `Initial commit`에 세워둔 공용 출발점일 뿐이다.
 - **엎어질 것 같은 작업만 브랜치를 딴다.** 큰 리팩터, 되돌릴 가능성이 높은 실험.
-  `Xavi_Alonso`에서 따고, 끝나면 `git merge --ff-only`로 되돌린다.
+  `Xavi_Alonso`에서 따고, 끝나면 `git merge --ff-only`로 되돌린 뒤 `git branch -d`로 지운다.
   `--ff-only`는 일직선일 때만 합치고 아니면 거부한다 — 거부당하면 "내가 생각한 상태와
   실제가 다르다"는 신호다. 그냥 `git merge`는 조용히 머지 커밋을 만들어 히스토리를 흐린다.
 - **`Xavi_Alonso`는 origin에도 올려둔다.** 로컬에만 있으면 노트북이 죽는 순간 전부 사라진다.
-- **`main`이 움직이면 따라간다.** 팀원 작업이 `main`에 들어가면 내 브랜치가 뒤처진다.
-  `git switch Xavi_Alonso && git merge main`으로 당겨온다.
-  **rebase는 쓰지 않는다** — 이미 push한 브랜치를 rebase하면 force-push가 필요하고,
-  그건 원격에 있는 내 커밋을 덮어쓰는 일이다.
+  한 번 push한 뒤로는 **히스토리를 다시 쓰지 않는다** — rebase도, `--amend`도, force-push도.
+  되돌릴 일이 있으면 `git revert`로 새 커밋을 쌓는다.
 - 브랜치명: `<타입>/<범위>-<요약>`
   - 타입: `feat` / `fix` / `docs` / `chore` / `refactor`
   - 예: `feat/server-guide-endpoint`, `fix/app-overlay-offset`, `docs/spec-masking`
