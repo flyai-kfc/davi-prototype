@@ -41,22 +41,39 @@
 같은 걸 각자 구현해보는 게 목적이라, 브랜치끼리 섞지 않는다.
 
 ```
-main                ← 팀 공용. 직접 커밋하지 않는다.
-├── Xavi_Alonso     ← 내 main. 내 모든 작업의 기준선.
+main                            ← 팀 공용. 건드리지 않는다.
+├── Xavi_Alonso                 ← 내 main. 기준선.
+│   ├── feat/server-guide       ← 기능 브랜치. 끝나면 Xavi_Alonso로 합치고 지운다.
+│   └── fix/app-overlay-offset
 ├── (팀원 B)
 └── (팀원 C)
 ```
 
-- **`Xavi_Alonso`가 내 main이다.** 여기가 기준선이고, 여기에 바로 커밋한다.
-  1커밋 1결정만 지키면 충분하다.
 - **`main`에 커밋하지 않고, `main`으로 합치지도 않는다.** 각자 따로 만들어보는 게 목적이라
-  내 브랜치는 끝까지 독립된 줄기로 남는다. 팀원 브랜치를 당겨오지도 않는다.
+  내 줄기는 끝까지 독립이다. 팀원 브랜치를 당겨오지도 않는다.
   `main`은 `Initial commit`에 세워둔 공용 출발점일 뿐이다.
-- **엎어질 것 같은 작업만 브랜치를 딴다.** 큰 리팩터, 되돌릴 가능성이 높은 실험.
-  `Xavi_Alonso`에서 따고, 끝나면 `git merge --ff-only`로 되돌린 뒤 `git branch -d`로 지운다.
-  `--ff-only`는 일직선일 때만 합치고 아니면 거부한다 — 거부당하면 "내가 생각한 상태와
-  실제가 다르다"는 신호다. 그냥 `git merge`는 조용히 머지 커밋을 만들어 히스토리를 흐린다.
+- **`Xavi_Alonso`에 직접 커밋하지 않는다.** 여기는 항상 "돌아가는 상태"로 둔다.
+  작업은 기능 브랜치에서 하고 끝났을 때만 합친다. 그래야 엎어진 작업을 브랜치째 버릴 수 있다.
+- **기능 하나에 브랜치 하나.**
+
+  ```bash
+  git switch Xavi_Alonso
+  git switch -c feat/app-accessibility-service   # 딴다
+  # ... 작업하고 커밋 ...
+  git switch Xavi_Alonso
+  git merge --ff-only feat/app-accessibility-service   # 합친다
+  git branch -d feat/app-accessibility-service         # 지운다
+  ```
+
+  `--ff-only`는 일직선일 때만 합치고 아니면 거부한다. 거부당하면 "내가 생각한 상태와
+  실제가 다르다"는 신호다 — 대개 기능 브랜치를 따둔 사이에 `Xavi_Alonso`에도 커밋한
+  경우다. 그럴 땐 기능 브랜치에서 `git merge Xavi_Alonso`로 먼저 당겨온 뒤 다시 합친다.
+  그냥 `git merge`는 조용히 머지 커밋을 만들어 히스토리를 흐린다.
+
+  `git branch -d`(소문자)는 합쳐지지 않은 브랜치면 거부한다. `-D`(대문자)는 강제로 지워
+  작업을 날릴 수 있으니 항상 `-d`부터 쓴다.
 - **`Xavi_Alonso`는 origin에도 올려둔다.** 로컬에만 있으면 노트북이 죽는 순간 전부 사라진다.
+  기능 브랜치는 안 올려도 된다 — 합치고 지울 것들이다.
   한 번 push한 뒤로는 **히스토리를 다시 쓰지 않는다** — rebase도, `--amend`도, force-push도.
   되돌릴 일이 있으면 `git revert`로 새 커밋을 쌓는다.
 - 브랜치명: `<타입>/<범위>-<요약>`
